@@ -25,7 +25,7 @@ function submit() {
         errorMessage.value = "Ce nom d'utilisateur est déjà pris.";
         return;
     }
-    
+
     const newUser = {
         id: allUsers.length > 0 ? Math.max(...allUsers.map(u => u.id)) + 1 : 1,
         username: username.value,
@@ -61,7 +61,7 @@ function submit() {
         </form>
     </div>
     <div>
-        <p>Vous avez déjà un compte ? 
+        <p>Vous disposez déjà d'un compte ?
             <router-link to="/login">Connectez-vous</router-link>
         </p>
     </div>
