@@ -10,6 +10,7 @@ const activeImage = ref(null);
 
 onMounted(async () => {
     const productId = route.params.id;
+    console.log('ID du produit:', productId);
     try {
         const response = await fetch(`https://dummyjson.com/products/${productId}`);
         if (!response.ok) {
@@ -30,19 +31,19 @@ onMounted(async () => {
     <div v-if="error" class="error">Erreur: {{ error }}</div>
     <div v-if="product" class="product-detail">
         <div class="product-main-info">
-  
+
             <div class="product-gallery">
                 <div class="main-image">
                     <img :src="activeImage" :alt="product.title">
                 </div>
                 <div class="thumbnail-images">
-                    <img v-for="(image, index) in product.images" :key="index" :src="image"
+                    <img v-for="(image, index) in product.images" :key="image" :src="image"
                         :alt="`${product.title} - image ${index + 1}`" class="thumbnail-item"
                         :class="{ active: image === activeImage }" @click="activeImage = image">
                 </div>
             </div>
 
-      
+
             <div class="product-content">
                 <span v-if="product.category" class="product-category-tag">{{ product.category }}</span>
                 <h1>{{ product.title }}</h1>
@@ -70,7 +71,7 @@ onMounted(async () => {
             </div>
         </div>
 
-        
+
         <div class="product-additional-details">
             <div class="details-section">
                 <h3>Détails et Spécifications</h3>
@@ -101,13 +102,13 @@ onMounted(async () => {
             </div>
         </div>
 
-        
+
         <div class="product-tags">
             <strong>Tags:</strong>
             <span v-for="tag in product.tags" :key="tag" class="tag-item">{{ tag }}</span>
         </div>
 
-    
+
         <div class=" product-reviews">
             <h2>Avis des clients</h2>
             <div v-if="product.reviews && product.reviews.length > 0" class="reviews-list">
@@ -372,6 +373,4 @@ onMounted(async () => {
     color: #555;
     font-style: italic;
 }
-
-
 </style>

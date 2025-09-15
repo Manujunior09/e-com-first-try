@@ -9,7 +9,6 @@ const password = ref('');
 const errorMessage = ref('');
 
 function submit() {
-    // Récupérer les utilisateurs depuis le localStorage ou initialiser avec les données de users.json
     const allUsers = JSON.parse(localStorage.getItem('users')) || usersData.users;
 
     const user = allUsers.find(
